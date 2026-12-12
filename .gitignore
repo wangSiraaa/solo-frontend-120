@@ -1,0 +1,18 @@
+# runtime / dependency artifacts (never committed)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.DS_Store
+*.log
+
+# build output (this project intentionally has no build step)
+dist/
+build/
+coverage/
+
+# local runtime data (the server generates all data in memory on boot)
+*.sqlite
+*.db
+data/
+tmp/
+.cache/

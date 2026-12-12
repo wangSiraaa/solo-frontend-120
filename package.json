@@ -1,0 +1,16 @@
+{
+  "name": "cable-tension-replay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cross-sea cable-stayed bridge cable-tension replay console + load-restriction command service",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node scripts/smoke-check.mjs"
+  }
+}

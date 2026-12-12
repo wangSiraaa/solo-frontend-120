@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>跨海斜拉桥 · 索力回放台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">◠</span>
+          <div class="brand-text">
+            <strong>跨海斜拉桥养护中心</strong>
+            <span>索力高频回放 · 三万点</span>
+          </div>
+        </div>
+        <div class="status-strip" id="status-strip">
+          <span class="pill" id="pill-load">正在加载主跨概览…</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <!-- Cold-open overview: main-span cable groups only. -->
+        <section class="panel overview" id="overview-panel">
+          <div class="panel-head">
+            <h2>主跨索组概览</h2>
+            <p class="hint" id="overview-hint">冷开站点仅加载主跨概览，进入回放工作台后再按需拉取绘图层。</p>
+          </div>
+          <div class="overview-grid" id="overview-grid"></div>
+          <button class="enter-btn" id="enter-workbench" type="button">
+            进入索力回放工作台
+          </button>
+        </section>
+
+        <!-- Lazy-loaded workbench. -->
+        <section class="panel workbench" id="workbench-panel" hidden>
+          <div class="wb-toolbar">
+            <div class="group-tabs" id="group-tabs" role="tablist"></div>
+            <div class="threshold-legend" id="threshold-legend"></div>
+          </div>
+
+          <div class="chart-wrap">
+            <canvas id="chart-canvas" aria-label="索力回放曲线"></canvas>
+          </div>
+
+          <div class="scrubber-bar">
+            <canvas id="scrubber-canvas" aria-label="缩略总览与极值标点"></canvas>
+            <div class="scrubber-meta">
+              <span id="ro-throttle"></span>
+              <span id="ro-target"></span>
+              <span id="ro-pinned"></span>
+            </div>
+          </div>
+
+          <div class="controls">
+            <input type="range" id="time-slider" min="0" max="29999" value="0" step="1" />
+            <div class="readout" id="readout">
+              <div class="ro-time"><span class="ro-label">时刻</span><span id="ro-time">--</span></div>
+              <div class="ro-value"><span class="ro-label">索力</span><span id="ro-value">--</span></div>
+              <div class="ro-flag" id="ro-flag"></div>
+            </div>
+          </div>
+
+          <div class="zoom-bar">
+            <label>时间窗</label>
+            <input type="range" id="zoom-slider" min="0" max="1000" value="0" step="1" />
+            <span id="zoom-label">全程</span>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
